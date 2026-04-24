@@ -1,0 +1,24 @@
+# RAG Customer Support Assistant — Dependencies
+# Install with: pip install -r requirements.txt
+
+# ── Core RAG Stack ─────────────────────────────────────────────────
+chromadb>=0.4.22           # Vector database (persistent local)
+sentence-transformers>=2.6.0  # Local embeddings (all-MiniLM-L6-v2)
+langchain>=0.2.0           # Document loading, text splitting utilities
+langgraph>=0.1.0           # Graph-based workflow orchestration
+
+# ── PDF Processing ────────────────────────────────────────────────
+PyMuPDF>=1.24.0            # PDF loading (fitz) — fast and reliable
+
+# ── LLM Providers (choose one or both) ───────────────────────────
+openai>=1.30.0             # GPT-4o via OpenAI API (optional)
+anthropic>=0.25.0          # Claude via Anthropic API (optional)
+
+# ── Web API (optional, for deployment) ───────────────────────────
+fastapi>=0.111.0           # REST API server
+uvicorn>=0.29.0            # ASGI server for FastAPI
+
+# ── Utilities ────────────────────────────────────────────────────
+python-dotenv>=1.0.0       # Load .env for API keys
+pydantic>=2.7.0            # Data validation (used by LangGraph)
+numpy>=1.26.0              # Numerical operations for embeddings
